@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>インストール方法｜Tiny Core Linux Japanese Edition</title>
+<meta name="description" content="Tiny Core Linux 日本語版の使いはじめ方。仮想マシン（QEMU・VirtualBox）で試す方法、CD・USBメモリから起動する方法、設定を残す方法、起動オプション（lang・kmap・tz）を説明します。">
+<link rel="canonical" href="https://tinycore-jp.github.io/install/">
+<link rel="alternate" hreflang="ja" href="https://tinycore-jp.github.io/install/">
+<link rel="alternate" hreflang="en" href="https://tinycore-jp.github.io/en/install/">
+<link rel="alternate" hreflang="x-default" href="https://tinycore-jp.github.io/en/install/">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiny Core Linux Japanese Edition">
+<meta property="og:title" content="インストール方法｜Tiny Core Linux Japanese Edition">
+<meta property="og:description" content="Tiny Core Linux 日本語版の使いはじめ方。仮想マシン（QEMU・VirtualBox）で試す方法、CD・USBメモリから起動する方法、設定を残す方法、起動オプション（lang・kmap・tz）を説明します。">
+<meta property="og:url" content="https://tinycore-jp.github.io/install/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="bar"><div class="wrap">
+<a class="logo" href="../index.html">Tiny Core <b>JP</b><small>日本語版・非公式</small></a>
+<nav><a href="../index.html">トップ</a> <a href="../download/index.html">ダウンロード</a> <a href="../install/index.html" aria-current="page">インストール</a> <a href="../input/index.html">日本語入力</a> <a href="../history/index.html">経緯とクレジット</a> <a href="../releases/index.html">リリースノート</a> <a class="lang" href="../en/install/index.html" hreflang="en" lang="en">English</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../index.html">ホーム</a> › インストール方法</p>
+
+<p class="eyebrow">INSTALL</p>
+<h1>インストール方法</h1>
+<p class="lead">Tiny Core はふつう、CDやUSBメモリから起動して、RAMの上で動かします。まずは仮想マシンで試すのがかんたんです。</p>
+<div class="note"><p>説明は 0.1-alpha のものです。画面の写真は <span class="soon">準備中</span></p></div>
+
+<h2>1. 仮想マシンで試す</h2>
+<h3>QEMU の場合</h3>
+<pre><code>qemu-system-i386 -m 512 -cdrom TinyCore-17.1-ja.iso</code></pre>
+<p>メモリ（<code>-m</code>）は 512MB をおすすめします。</p>
+<h3>VirtualBox の場合</h3>
+<ol class="steps">
+<li>「新規」で、タイプ「Linux」、バージョン「Other Linux (32-bit)」を選びます。</li>
+<li>メモリは 512MB、ハードディスクは「作成しない」でかまいません。</li>
+<li>「設定 → ストレージ」で、光学ドライブにISOファイルを入れて起動します。</li>
+</ol>
+
+<h2>2. CD や USBメモリから起動する</h2>
+<h3>CD / DVD に書く</h3>
+<p>Windows では、ISOファイルを右クリック →「ディスク イメージの書き込み」で書けます。ファイルとしてコピーするのではなく、「イメージとして」書くのがポイントです。</p>
+<h3>USBメモリに書く</h3>
+<p>0.1-alpha のISOは、USBメモリからの起動にまだ対応していません（次の版で対応する予定です）。それまでは CD / DVD か仮想マシンで使ってください。</p>
+<h3>PCを起動する</h3>
+<p>CD / USB を差して電源を入れ、BIOS / UEFI の起動メニュー（多くは <kbd>F12</kbd>、<kbd>F11</kbd>、<kbd>Esc</kbd> のどれか）で選びます。</p>
+
+<h2>3. 起動メニュー</h2>
+<p>起動すると「Tiny Core Linux Japanese Edition 0.1-alpha (TinyCore 17.1)」というメニューが出ます。ふつうは何もせずに待てば、いちばん上の項目で起動します。</p>
+<div class="tbl"><table>
+<tr><th>項目</th><th>使うとき</th></tr>
+<tr><td>Boot TinyCore (Japanese / JP106 keyboard)</td><td><strong>標準。</strong>日本語の表示と、日本語キーボード（106/109）。</td></tr>
+<tr><td>Boot TinyCore (Japanese / US keyboard)</td><td>日本語の表示で、英語キーボード（101/104）を使うとき。</td></tr>
+<tr><td>Boot TinyCore (Japanese, slow devices, waitusb=5)</td><td>USB の機器が遅くて、うまく起動しないとき。</td></tr>
+<tr><td>Boot TinyCore (English)</td><td>英語の表示で使うとき。</td></tr>
+<tr><td>Boot Core (command line only)</td><td>画面（GUI）なし。文字だけで使うとき。</td></tr>
+</table></div>
+
+<h2>4. 起動オプション</h2>
+<p>起動メニューで <kbd>Tab</kbd> を押すと、オプションを書き足せます。日本語版では、下の設定がはじめから入っています。</p>
+<div class="tbl"><table>
+<tr><th>オプション</th><th>意味</th></tr>
+<tr><td><code>lang=ja_JP.UTF-8</code></td><td>日本語で表示します。英語にしたいときは <code>lang=C</code>。</td></tr>
+<tr><td><code>kmap=qwerty/jp106</code></td><td>日本語キーボード。英語キーボードなら <code>kmap=qwerty/us</code>。</td></tr>
+<tr><td><code>tz=JST-9</code></td><td>日本時間にします。</td></tr>
+<tr><td><code>tce=sda1</code></td><td>設定や追加したソフトを保存する場所（下を参照）。</td></tr>
+</table></div>
+
+<h2>5. 設定を残す</h2>
+<p>Tiny Core はRAMで動くので、そのままでは電源を切ると設定が消えます。残したいときは次のようにします。</p>
+<ol class="steps">
+<li>ハードディスクやUSBメモリに、ext4 か FAT のパーティションを用意します。</li>
+<li>起動オプションに <code>tce=sda1</code> のように保存先を書きます（何も書かなくても、<code>tce</code> フォルダがあれば自動で見つけます）。</li>
+<li>終わるときに「バックアップ」を選ぶか、端末で <code>filetool.sh -b</code> を実行すると、ホームフォルダの設定が保存されます。</li>
+</ol>
+
+<h2>6. ハードディスクに入れる</h2>
+<p>本家の <code>tc-install</code> で、ハードディスクから起動できるようにできます。日本語版での手順は <span class="soon">準備中</span>。</p>
+
+<h2>困ったとき</h2>
+<ul>
+<li>画面が映らない → 起動オプションで画面の大きさを小さくする方法を <span class="soon">準備中</span></li>
+<li>日本語が「□」になる → フォントの拡張が読み込まれているか確認する方法を <span class="soon">準備中</span></li>
+</ul>
+<p>解決しないときは GitHub の Issues で知らせてください。</p>
+
+</main>
+<footer><div class="wrap">
+<p class="fname">Tiny Core Linux Japanese Edition</p>
+<p>このサイトは Tiny Core Linux の日本語版を配布する<strong>非公式</strong>のプロジェクトです。本家 Tiny Core Linux（tinycorelinux.net）とは別に運営しています。</p>
+<p>2012年まで続いた「Tiny Core Linux 日本語化プロジェクト」（OSDN、作者 tinycore さん）を引き継いでいます。 <a href="../history/index.html">経緯とクレジット</a></p>
+<p>配布物のライセンスは各ソフトに従います（Tiny Core Linux は GPLv2）。 <a href="https://github.com/tinycore-jp/tinycore-jp">GitHub</a> <span class="soon">準備中</span></p>
+<p>このサイトは JavaScript とクッキーを使っていません。</p>
+<p>© 2026 tinycore-jp</p>
+</div></footer>
+</body>
+</html>

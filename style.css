@@ -1,0 +1,117 @@
+/* Tiny Core Linux 日本語版 サイト共通CSS
+   方針：JavaScriptなし・外部フォントなし。古い/軽いブラウザ（NetSurf など）でも崩れにくい書き方にする。 */
+:root{
+  --ink:#1c2230; --sub:#5e6675; --line:#e3e1dc; --paper:#ffffff; --paper2:#f5f3ee;
+  --ai:#24456f; --ai-dark:#18304f; --ai-soft:#e8eef6;
+  --shu:#c4553a; --shu-soft:#fbece7;
+  --code:#f2f1ec;
+  --f-body:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif;
+  --f-mono:"Cascadia Mono","Consolas","Menlo","DejaVu Sans Mono",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --ink:#e6e8ec; --sub:#a3abb8; --line:#2f3644; --paper:#141820; --paper2:#1b2029;
+    --ai:#8fb3e6; --ai-dark:#b9d0f2; --ai-soft:#1f2a3b;
+    --shu:#ef8a6f; --shu-soft:#3a2420;
+    --code:#222834;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;background:var(--paper);color:#1c2230;color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.9;letter-spacing:.02em}
+html[lang="en"] body{letter-spacing:0;line-height:1.7;font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
+a{color:#24456f;color:var(--ai)}
+a:hover{color:var(--shu)}
+:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
+img{max-width:100%;height:auto}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:8px;background:var(--paper);padding:4px 8px;z-index:9}
+
+/* 上のバー */
+.bar{border-bottom:1px solid var(--line);background:var(--paper)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding-top:14px;padding-bottom:14px}
+.logo{display:inline-block;text-decoration:none;color:var(--ink);font-weight:700;font-size:20px;line-height:1.2;letter-spacing:.01em}
+.logo b{color:var(--shu)}
+.logo small{display:block;font-size:11px;font-weight:400;color:var(--sub);letter-spacing:.08em}
+.bar nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}
+.bar nav a{color:var(--ink);text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}
+.bar nav a:hover,.bar nav a[aria-current="page"]{border-bottom-color:var(--shu);color:var(--ink)}
+.bar nav .lang{color:var(--sub)}
+
+/* 試作の帯 */
+.draft{background:var(--shu-soft);color:var(--ink);font-size:13px;text-align:center;padding:6px 16px;border-bottom:1px solid var(--line)}
+
+main{padding-top:8px;padding-bottom:56px}
+.crumb{font-size:13px;color:var(--sub);margin:20px 0 0}
+.crumb a{color:var(--sub)}
+.eyebrow{margin:28px 0 0;font-size:12px;letter-spacing:.2em;color:var(--shu);font-weight:700}
+h1{font-size:30px;line-height:1.4;margin:4px 0 12px;letter-spacing:.02em}
+h2{font-size:22px;line-height:1.5;margin:48px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;margin:28px 0 6px}
+.lead{font-size:17px;color:var(--sub);max-width:46em}
+p,li{max-width:46em}
+
+/* トップの大きな見出し */
+.hero{padding:32px 0 8px}
+.hero h1{font-size:36px}
+@media (max-width:600px){.hero h1{font-size:28px} h1{font-size:25px}}
+
+/* ボタン */
+.btns{margin:24px 0 8px}
+.btn{display:inline-block;white-space:nowrap;margin:0 10px 10px 0;padding:10px 22px;border:1px solid var(--ai);border-radius:6px;text-decoration:none;font-weight:700;color:var(--ai)}
+.btn.fill{background:var(--ai);color:#fff}
+html .btn.fill{color:var(--paper)}
+.btn:hover{border-color:var(--shu);color:var(--shu)}
+.btn.fill:hover{background:var(--shu);color:var(--paper)}
+.btn.off{border-style:dashed;color:var(--sub);border-color:var(--sub);cursor:default}
+
+/* 準備中の印 */
+.soon{display:inline-block;font-size:12px;line-height:1.6;padding:0 8px;border-radius:10px;background:var(--shu-soft);color:var(--shu);font-weight:700;letter-spacing:.05em;white-space:nowrap;vertical-align:1px}
+
+/* カード */
+.cards{list-style:none;padding:0;margin:16px 0;display:flex;flex-wrap:wrap;gap:16px}
+.cards li{flex:1 1 260px;max-width:none;border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--paper2)}
+.cards li strong{display:block;font-size:16px;margin-bottom:4px}
+.cards li span{display:block;font-size:14px;color:var(--sub);line-height:1.8}
+
+/* 画像の場所（準備中） */
+.shot{border:1px dashed var(--sub);border-radius:8px;background:var(--paper2);color:var(--sub);text-align:center;padding:72px 16px;margin:24px 0;font-size:14px}
+
+/* 表 */
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--paper2);font-weight:700;white-space:nowrap}
+
+/* コード・キー */
+code,kbd,pre{font-family:var(--f-mono);font-size:.92em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:break-word}
+kbd{display:inline-block;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 6px;background:var(--paper2);line-height:1.6}
+pre{background:var(--code);padding:12px 14px;border-radius:6px;overflow-x:auto;line-height:1.6}
+pre code{background:none;padding:0}
+
+/* 注意の箱 */
+.note{border-left:4px solid var(--ai);background:var(--ai-soft);padding:10px 16px;margin:16px 0;border-radius:0 6px 6px 0}
+.note.warn{border-left-color:var(--shu);background:var(--shu-soft)}
+.note p{margin:4px 0}
+
+/* 手順 */
+ol.steps{padding-left:1.4em}
+ol.steps li{margin:6px 0}
+
+/* 年表・リリース */
+.timeline{list-style:none;padding:0;border-left:2px solid var(--line);margin:16px 0 16px 6px}
+.timeline li{position:relative;padding:0 0 14px 20px}
+.timeline li:before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--ai)}
+.timeline li.now:before{background:var(--shu);border-color:var(--shu)}
+.timeline time{display:block;font-weight:700;font-size:14px;color:var(--sub)}
+.rel{border:1px solid var(--line);border-radius:8px;padding:4px 20px 12px;margin:20px 0}
+.rel h3{margin-top:16px}
+
+/* フッター */
+footer{border-top:1px solid var(--line);background:var(--paper2);color:var(--sub);font-size:13px;line-height:1.9}
+footer .wrap{padding-top:24px;padding-bottom:32px}
+footer p{margin:4px 0;max-width:none}
+footer a{color:var(--sub)}
+footer .fname{font-weight:700;color:var(--ink);font-size:15px}

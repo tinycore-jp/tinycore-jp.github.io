@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to install | Tiny Core Linux Japanese Edition</title>
+<meta name="description" content="Getting started with the Tiny Core Linux Japanese Edition: try it in QEMU or VirtualBox, boot from CD or USB, keep your settings, and boot options (lang, kmap, tz).">
+<link rel="canonical" href="https://tinycore-jp.github.io/en/install/">
+<link rel="alternate" hreflang="ja" href="https://tinycore-jp.github.io/install/">
+<link rel="alternate" hreflang="en" href="https://tinycore-jp.github.io/en/install/">
+<link rel="alternate" hreflang="x-default" href="https://tinycore-jp.github.io/en/install/">
+<meta name="robots" content="index,follow">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tiny Core Linux Japanese Edition">
+<meta property="og:title" content="How to install | Tiny Core Linux Japanese Edition">
+<meta property="og:description" content="Getting started with the Tiny Core Linux Japanese Edition: try it in QEMU or VirtualBox, boot from CD or USB, keep your settings, and boot options (lang, kmap, tz).">
+<meta property="og:url" content="https://tinycore-jp.github.io/en/install/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><div class="wrap">
+<a class="logo" href="../../en/index.html">Tiny Core <b>JP</b><small>Japanese Edition · unofficial</small></a>
+<nav><a href="../../en/index.html">Home</a> <a href="../../en/download/index.html">Download</a> <a href="../../en/install/index.html" aria-current="page">Install</a> <a href="../../en/input/index.html">Japanese input</a> <a href="../../en/history/index.html">History & credits</a> <a href="../../en/releases/index.html">Releases</a> <a class="lang" href="../../install/index.html" hreflang="ja" lang="ja">日本語</a></nav>
+</div></header>
+<main id="main" class="wrap">
+<p class="crumb"><a href="../../en/index.html">Home</a> › How to install</p>
+
+<p class="eyebrow">INSTALL</p>
+<h1>How to install</h1>
+<p class="lead">Tiny Core usually boots from a CD or USB stick and runs from RAM. The easiest way to start is a virtual machine.</p>
+<div class="note"><p>This describes 0.1-alpha. Screenshots: <span class="soon">Coming soon</span></p></div>
+
+<h2>1. Try it in a virtual machine</h2>
+<h3>QEMU</h3>
+<pre><code>qemu-system-i386 -m 512 -cdrom TinyCore-17.1-ja.iso</code></pre>
+<h3>VirtualBox</h3>
+<ol class="steps">
+<li>Create a new VM: type “Linux”, version “Other Linux (32-bit)”.</li>
+<li>512&nbsp;MB of memory; no hard disk is needed.</li>
+<li>Attach the ISO to the optical drive and start.</li>
+</ol>
+
+<h2>2. Boot from CD or USB</h2>
+<p>Burn the ISO <em>as an image</em> to a CD/DVD. The 0.1-alpha ISO cannot boot from a USB stick yet; USB boot is planned for the next release.</p>
+<p>Then choose the drive from your PC's boot menu (often <kbd>F12</kbd>, <kbd>F11</kbd> or <kbd>Esc</kbd>).</p>
+
+<h2>3. Boot menu</h2>
+<p>The menu is titled “Tiny Core Linux Japanese Edition 0.1-alpha (TinyCore 17.1)”. If you do nothing, the first entry starts automatically.</p>
+<div class="tbl"><table>
+<tr><th>Entry</th><th>When to use</th></tr>
+<tr><td>Boot TinyCore (Japanese / JP106 keyboard)</td><td><strong>Default.</strong> Japanese display, Japanese 106/109 keyboard.</td></tr>
+<tr><td>Boot TinyCore (Japanese / US keyboard)</td><td>Japanese display with a US keyboard.</td></tr>
+<tr><td>Boot TinyCore (Japanese, slow devices, waitusb=5)</td><td>If boot fails because USB devices are slow.</td></tr>
+<tr><td>Boot TinyCore (English)</td><td>English display.</td></tr>
+<tr><td>Boot Core (command line only)</td><td>No GUI, text console only.</td></tr>
+</table></div>
+
+<h2>4. Boot options</h2>
+<p>Press <kbd>Tab</kbd> at the boot menu to add options. These are already set in this edition:</p>
+<div class="tbl"><table>
+<tr><th>Option</th><th>Meaning</th></tr>
+<tr><td><code>lang=ja_JP.UTF-8</code></td><td>Japanese display. Use <code>lang=C</code> for English.</td></tr>
+<tr><td><code>kmap=qwerty/jp106</code></td><td>Japanese keyboard. Use <code>kmap=qwerty/us</code> for US layout.</td></tr>
+<tr><td><code>tz=JST-9</code></td><td>Japan Standard Time.</td></tr>
+<tr><td><code>tce=sda1</code></td><td>Where settings and extra software are stored (see below).</td></tr>
+</table></div>
+
+<h2>5. Keep your settings</h2>
+<ol class="steps">
+<li>Prepare an ext4 or FAT partition on a disk or USB stick.</li>
+<li>Add <code>tce=sda1</code> (or similar) to the boot options; a <code>tce</code> folder is also detected automatically.</li>
+<li>Choose “Backup” when shutting down, or run <code>filetool.sh -b</code> in a terminal.</li>
+</ol>
+
+<h2>6. Install to a hard disk</h2>
+<p>Use upstream <code>tc-install</code>. Steps for this edition: <span class="soon">Coming soon</span></p>
+
+</main>
+<footer><div class="wrap">
+<p class="fname">Tiny Core Linux Japanese Edition</p>
+<p>This is an <strong>unofficial</strong> project that distributes a Japanese edition of Tiny Core Linux. It is not run by the Tiny Core Linux team (tinycorelinux.net).</p>
+<p>It continues the “Tiny Core Linux Japanese Localization Project” (OSDN, by tinycore), which was active until 2012. <a href="../../en/history/index.html">History & credits</a></p>
+<p>Each component keeps its own license (Tiny Core Linux is GPLv2). <a href="https://github.com/tinycore-jp/tinycore-jp">GitHub</a> <span class="soon">Coming soon</span></p>
+<p>This site uses no JavaScript and no cookies.</p>
+<p>© 2026 tinycore-jp</p>
+</div></footer>
+</body>
+</html>
