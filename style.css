@@ -115,3 +115,10 @@ footer .wrap{padding-top:24px;padding-bottom:32px}
 footer p{margin:4px 0;max-width:none}
 footer a{color:var(--sub)}
 footer .fname{font-weight:700;color:var(--ink);font-size:15px}
+
+/* スクリーンショット */
+.screen{margin:24px 0}
+.screen img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:6px}
+.screen figcaption{font-size:13px;color:var(--sub);margin-top:6px;text-align:center}
+.steps-fig{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.steps-fig .screen{flex:1 1 220px;margin:0}

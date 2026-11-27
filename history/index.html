@@ -62,9 +62,9 @@
 <tr><th></th><th>旧版（2012年）</th><th>この版</th></tr>
 <tr><td>もとの Tiny Core</td><td>4.5.2</td><td>17.1</td></tr>
 <tr><td>日本語入力</td><td>SCIM＋Anthy</td><td>uim＋SKK</td></tr>
-<tr><td>フォント</td><td>M+ ビットマップほか</td><td>M PLUS 1p ＋ M+ ビットマップ</td></tr>
+<tr><td>フォント</td><td>M+ ビットマップほか</td><td>M PLUS 1p ＋ M PLUS 1 Code ＋ M+ ビットマップ</td></tr>
 <tr><td>画面の日本語訳</td><td>FLTK を Unicode 対応に直して翻訳</td><td>いまは本家の日本語訳（2014年版）。今の文言に合わせて更新する予定</td></tr>
-<tr><td>ISOの大きさ</td><td>約37MB（TinyCore）</td><td>約35MB（0.1-alpha）</td></tr>
+<tr><td>ISOの大きさ</td><td>約37MB（TinyCore）</td><td>約42MB（0.1-alpha）</td></tr>
 </table></div>
 
 <h2>使っているソフトとライセンス</h2>
@@ -72,8 +72,10 @@
 <li><a href="http://tinycorelinux.net/">Tiny Core Linux</a>（GPLv2）… もとになるOS。Tiny Core Linux 開発チームに感謝します。</li>
 <li>uim（BSD）… 日本語入力のしくみ。Tiny Core 本家の拡張を使っています。</li>
 <li>SKK-JISYO.M（GPL）… SKK の辞書。SKK 開発チームに感謝します。</li>
-<li>M PLUS 1p（SIL Open Font License）… 画面の日本語フォント。M+ FONTS プロジェクトに感謝します。</li>
-<li>M+ ビットマップフォント … 一部のアプリの日本語表示（本家の mplus-fonts 拡張）。</li>
+<li>M PLUS 1p・M PLUS 1 Code（SIL Open Font License）… 日本語フォント。M+ FONTS プロジェクトに感謝します。</li>
+<li>M+ ビットマップフォント … 一部のアプリの日本語表示（本家の mplus-fonts 拡張）。この拡張のもとは、旧プロジェクトの 4.5.2 のソースです。</li>
+<li>X.Org の JIS X 0208 ビットマップフォント … 日本語入力で変換中の文字の表示に使います。k14（font-misc-misc、パブリックドメイン）と jiskan16（font-jis-misc、JIS X 9051-1984 をもとにした字形、使用許諾つき）。</li>
+<li>FLTK（LGPL）… 本家の画面ツールの部品。日本語を表示できる版（Xft 対応）を使っています。</li>
 <li>rxvt-unicode（GPL）… 日本語が表示できる端末（本家の rxvt 拡張）。</li>
 </ul>
 <p>このプロジェクトで新しく書いたスクリプトや設定は GPLv2 で公開する予定です。</p>

@@ -36,22 +36,24 @@
 
 <div class="rel">
 <h3>0.1-alpha (November 2026, test build, being tested)</h3>
-<p>First test build, based on Tiny Core Linux 17.1 (x86). File: <code>TinyCore-17.1-ja.iso</code> (about 35&nbsp;MB).</p>
+<p>First test build, based on Tiny Core Linux 17.1 (x86). File: <code>TinyCore-17.1-ja.iso</code> (about 42&nbsp;MB).</p>
 <ul>
 <li>Japanese locale (ja_JP.UTF-8), packaged as <code>tcjp-locale</code></li>
-<li>M PLUS 1p font (<code>tcjp-fonts</code>) and M+ bitmap fonts</li>
+<li>M PLUS 1p and the monospaced M PLUS 1 Code for the terminal (<code>tcjp-fonts</code>)</li>
+<li>Japanese in upstream GUI tools (Control Panel etc.) and window titles (<code>tcjp-fltk-xft</code>)</li>
 <li>Japanese input: uim-SKK (<kbd>Shift</kbd>+<kbd>Space</kbd>), dictionary SKK-JISYO.M (<code>tcjp-skk-jisyo</code>)</li>
 <li>Terminal with Japanese support (urxvt)</li>
-<li>jp106 keyboard and JST preconfigured; US keyboard and English are selectable in the boot menu</li>
+<li>jp106 keyboard and JST preconfigured (the hardware clock is read as local time); US keyboard and English are selectable in the boot menu</li>
 <li>Uses the standard <code>cde</code> extension layout, so the extensions also work on upstream Tiny Core</li>
 </ul>
-<h3>Known issues in 0.1-alpha (being fixed)</h3>
+<h3>Known limitations in 0.1-alpha</h3>
 <ul>
-<li>Japanese text in the upstream GUI tools (Control Panel etc.) shows as boxes.</li>
-<li>Japanese window titles are garbled.</li>
-<li>The clock runs 9 hours ahead (the hardware clock is read as UTC instead of local time).</li>
-<li>Japanese input: the pre-edit text is garbled while converting; committed text is correct.</li>
-<li>Terminal character spacing is too wide; Japanese file names show as “???”.</li>
+<li>In the terminal, Japanese file names (<code>ls</code>) and Japanese on the command line show as “???”.</li>
+<li><code>date</code> output is in English.</li>
+<li>The desktop right-click menu and the editor menus are in English, as is the first prompt of Apps (the package manager).</li>
+<li>In some GUI tools, labels slightly overflow their buttons.</li>
+<li>Windows opened from the icon bar (wbar) occasionally do not appear; open them from the desktop right-click menu instead.</li>
+<li>Cannot boot from a USB stick (use CD/DVD or a virtual machine).</li>
 </ul>
 <p>Not yet done: USB boot, updated UI translation, CorePlus and 64-bit editions.</p>
 </div>

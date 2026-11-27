@@ -35,28 +35,29 @@
 <h1>ダウンロード</h1>
 <p class="lead">いまの版は <strong>0.1-alpha</strong>（もとは Tiny Core 17.1 x86）です。GitHub の Releases に置いたら、ここにリンクを載せます。</p>
 <div class="note warn"><p><strong>試作版（アルファ）です。</strong>動作の確認がまだ終わっていません。大事なデータのあるPCでは使わず、まず仮想マシンで試してください。</p></div>
-<h3>0.1-alpha の既知の問題（直している最中です）</h3>
+<h3>0.1-alpha の既知の制限</h3>
 <ul>
-<li>コントロールパネルなど本家の画面ツールの日本語が「□」になります。</li>
-<li>ウィンドウの題名の日本語が化けます。</li>
-<li>時刻が9時間進みます（PCの時計を日本時間ではなく世界標準時として読んでしまうため）。</li>
-<li>日本語入力で、変換中の文字が化けます。確定すると正しく入ります。</li>
-<li>端末の文字の間隔が広すぎます。日本語のファイル名が「???」と表示されます。</li>
+<li>端末で、日本語のファイル名（<code>ls</code> の表示）や入力中の行の日本語が「???」と表示されます。</li>
+<li><code>date</code>（日付）の表示は英語です。</li>
+<li>デスクトップの右クリックメニューと、エディタのメニューは英語です。Apps（ソフトの追加）を初めて開いたときの問い合わせも英語です。</li>
+<li>画面ツールの一部で、文字がボタンから少しはみ出します。</li>
+<li>下のアイコン（wbar）から開いた窓が、たまに表示されないことがあります。そのときはデスクトップの右クリックメニューから開いてください。</li>
+<li>USBメモリからは起動できません（CD / DVD か仮想マシンで使ってください）。</li>
 </ul>
 
 <h2>版の種類</h2>
 <div class="tbl"><table>
 <tr><th>版</th><th>中身</th><th>大きさ</th><th>ダウンロード</th></tr>
-<tr><td><strong>TinyCore-ja</strong><br><small>0.1-alpha</small></td><td>デスクトップ（GUI）つき。日本語表示・日本語入力（SKK）・日本語キーボード・日本時間を設定済み。<br><code>TinyCore-17.1-ja.iso</code></td><td>約35MB<br><small>34,918,400 バイト</small></td><td><span class="btn off">準備中</span></td></tr>
+<tr><td><strong>TinyCore-ja</strong><br><small>0.1-alpha</small></td><td>デスクトップ（GUI）つき。日本語表示・日本語入力（SKK）・日本語キーボード・日本時間を設定済み。<br><code>TinyCore-17.1-ja.iso</code></td><td>約42MB<br><small>41,834,496 バイト</small></td><td><span class="btn off">準備中</span></td></tr>
 <tr><td><strong>CorePlus-ja</strong></td><td>TinyCore-ja に、無線LANや別のデスクトップなどを足した大きめの版。後の版で出す予定です。</td><td>—</td><td><span class="btn off">予定</span></td></tr>
-<tr><td><strong>日本語化の拡張のみ</strong><br><small>.tcz</small></td><td>本家の Tiny Core にあとから入れる人向け。<code>tcjp-locale</code>（日本語ロケール）、<code>tcjp-fonts</code>（M PLUS 1p）、<code>tcjp-skk-jisyo</code>（SKK 辞書）、<code>tcjp-setup</code>（まとめて設定）。</td><td>—</td><td><span class="btn off">準備中</span></td></tr>
+<tr><td><strong>日本語化の拡張のみ</strong><br><small>.tcz</small></td><td>本家の Tiny Core にあとから入れる人向け。<code>tcjp-locale</code>（日本語ロケール）、<code>tcjp-fonts</code>（M PLUS 1p）、<code>tcjp-skk-jisyo</code>（SKK 辞書）、<code>tcjp-fltk-xft</code>（本家の画面ツールで日本語を表示）、<code>tcjp-xfonts-jis</code>（変換中の文字を表示するフォント）、<code>tcjp-setup</code>（まとめて設定）。</td><td>—</td><td><span class="btn off">準備中</span></td></tr>
 </table></div>
 <p>ファイルは GitHub の Releases に置く予定です。ダウンロードは無料です。</p>
 
 <h2>ファイルが壊れていないか確かめる</h2>
 <p>ダウンロードしたISOの SHA256 が、下の値と同じか確かめてください。</p>
 <pre><code>TinyCore-17.1-ja.iso（0.1-alpha）
-SHA256: f68fff7c405712539d998f84ae361a5b497e559ad1a665ccba127f2d19387596</code></pre>
+SHA256: 759160f9e39738faeb05c2a10a9534dafb6900fb310b292ca6cce43371dd9574</code></pre>
 <p>Windows では PowerShell で次のように調べられます。</p>
 <pre><code>Get-FileHash .\TinyCore-17.1-ja.iso -Algorithm SHA256</code></pre>
 
