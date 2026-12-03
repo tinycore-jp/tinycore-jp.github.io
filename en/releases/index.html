@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Release notes | Tiny Core Linux Japanese Edition</title>
-<meta name="description" content="Release notes for the Tiny Core Linux Japanese Edition: the first test build 0.1-alpha (based on Tiny Core 17.1) and the record of the old 4.x releases.">
+<meta name="description" content="Release notes for the Tiny Core Linux Japanese Edition: 0.1.1-alpha and the first test build 0.1-alpha (based on Tiny Core 17.1) and the record of the old 4.x releases.">
 <link rel="canonical" href="https://tinycore-jp.github.io/en/releases/">
 <link rel="alternate" hreflang="ja" href="https://tinycore-jp.github.io/releases/">
 <link rel="alternate" hreflang="en" href="https://tinycore-jp.github.io/en/releases/">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiny Core Linux Japanese Edition">
 <meta property="og:title" content="Release notes | Tiny Core Linux Japanese Edition">
-<meta property="og:description" content="Release notes for the Tiny Core Linux Japanese Edition: the first test build 0.1-alpha (based on Tiny Core 17.1) and the record of the old 4.x releases.">
+<meta property="og:description" content="Release notes for the Tiny Core Linux Japanese Edition: 0.1.1-alpha and the first test build 0.1-alpha (based on Tiny Core 17.1) and the record of the old 4.x releases.">
 <meta property="og:url" content="https://tinycore-jp.github.io/en/releases/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
@@ -35,7 +35,26 @@
 <h1>Release notes</h1>
 
 <div class="rel">
-<h3>0.1-alpha (November 2026, test build, being tested)</h3>
+<h3>0.1.1-alpha (December 2026)</h3>
+<p>Fixes to the Japanese UI of 0.1-alpha. File: <code>TinyCore-17.1-ja.iso</code> (about 42&nbsp;MB).</p>
+<ul>
+<li>Japanese labels no longer overflow their buttons in the upstream GUI tools (shorter translations).</li>
+<li>Fixed a mistranslation of “minute” in the date/time settings.</li>
+<li>Translated 24 strings that had no Japanese translation upstream.</li>
+</ul>
+<h3>Known limitations in 0.1.1-alpha</h3>
+<ul>
+<li>In the terminal, Japanese file names (<code>ls</code>) and Japanese on the command line show as “???”.</li>
+<li><code>date</code> output is in English.</li>
+<li>The desktop right-click menu and the editor menus are in English.</li>
+<li>“Refresh” in the Mount Tool, the Services window title and the first prompt of Apps (the package manager) are in English, because they are hard-coded in English in the upstream programs.</li>
+<li>Windows opened from the icon bar (wbar) occasionally do not appear; open them from the desktop right-click menu instead.</li>
+<li>Cannot boot from a USB stick (use CD/DVD or a virtual machine).</li>
+</ul>
+</div>
+
+<div class="rel">
+<h3>0.1-alpha (29 November 2026)</h3>
 <p>First test build, based on Tiny Core Linux 17.1 (x86). File: <code>TinyCore-17.1-ja.iso</code> (about 42&nbsp;MB).</p>
 <ul>
 <li>Japanese locale (ja_JP.UTF-8), packaged as <code>tcjp-locale</code></li>
@@ -45,15 +64,6 @@
 <li>Terminal with Japanese support (urxvt)</li>
 <li>jp106 keyboard and JST preconfigured (the hardware clock is read as local time); US keyboard and English are selectable in the boot menu</li>
 <li>Uses the standard <code>cde</code> extension layout, so the extensions also work on upstream Tiny Core</li>
-</ul>
-<h3>Known limitations in 0.1-alpha</h3>
-<ul>
-<li>In the terminal, Japanese file names (<code>ls</code>) and Japanese on the command line show as “???”.</li>
-<li><code>date</code> output is in English.</li>
-<li>The desktop right-click menu and the editor menus are in English, as is the first prompt of Apps (the package manager).</li>
-<li>In some GUI tools, labels slightly overflow their buttons.</li>
-<li>Windows opened from the icon bar (wbar) occasionally do not appear; open them from the desktop right-click menu instead.</li>
-<li>Cannot boot from a USB stick (use CD/DVD or a virtual machine).</li>
 </ul>
 <p>Not yet done: USB boot, updated UI translation, CorePlus and 64-bit editions.</p>
 </div>
